@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+<div class="grid">
+    {% for p in products %}
+    <div class="card">
+        <div class="icon">{{ p.icon }}</div>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.description }}</p>
+        <p class="price">${{ '%.2f' | format(p.price) }} <small>({{ p.stock }} in stock)</small></p>
+        <form method="post" action="{{ url_for('add_to_cart', pid=p.id) }}"><button>Add to cart</button></form>
+    </div>
+    {% else %}<p>No products to show.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MiniShop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="{{ url_for('index') }}">🛒 MiniShop</a>
+        <nav>
+            <a href="{{ url_for('index') }}">Products</a>
+            <a href="{{ url_for('cart') }}">Cart ({{ session.get('cart', {}).values() | sum }})</a>
+            <a href="{{ url_for('orders') }}">My orders</a>
+        </nav>
+    </header>
+    <main>
+        {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+
+</html>

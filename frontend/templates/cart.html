@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for l in lines %}<tr>
+        <td>{{ l.product.name }}</td>
+        <td>{{ l.qty }}</td>
+        <td>${{ '%.2f' | format(l.subtotal) }}</td>
+    </tr>{% endfor %}
+    <tr>
+        <th colspan="2">Total</th>
+        <th>${{ '%.2f' | format(total) }}</th>
+    </tr>
+</table>
+<form method="post" action="{{ url_for('checkout') }}" class="inline">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button>Checkout</button>
+</form>
+{% else %}<p>Your cart is empty.</p>{% endif %}
+{% endblock %}

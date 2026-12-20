@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My orders</h1>
+<form method="get" class="inline">
+    <input type="email" name="customer" value="{{ customer }}" placeholder="your email" required>
+    <button>Look up</button>
+</form>
+{% for o in orders %}
+<div class="card wide">
+    <b>{{ o.id[:8] }}</b> · <span class="badge {{ o.status|lower }}">{{ o.status }}</span> · ${{ '%.2f' |
+    format(o.total) }}
+    <ul>{% for i in o['items'] %}<li>{{ i.qty }} × {{ i.name }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endblock %}
