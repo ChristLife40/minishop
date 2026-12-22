@@ -1,0 +1,11 @@
+services:
+  catalog:
+    build: ./catalog-service
+    ports: ["5001:8000"]
+  frontend:
+    build: ./frontend
+    ports: ["5000:8000"]
+    environment:
+      CATALOG_URL: http://catalog:8000
+      ORDER_URL: http://host.docker.internal:7071/api
+    depends_on: [catalog]

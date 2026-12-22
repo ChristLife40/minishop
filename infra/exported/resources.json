@@ -1,0 +1,379 @@
+[
+  {
+    "changedTime": "2026-12-22T03:40:05.588252+00:00",
+    "createdTime": "2026-12-22T03:30:05.311465+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/microsoft.insights/components/minishop-ai",
+    "identity": null,
+    "kind": "web",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishop-ai",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {
+      "Project": "minishop",
+      "env": "lab",
+      "resource": "minishop-ai"
+    },
+    "type": "microsoft.insights/components"
+  },
+  {
+    "changedTime": "2026-12-22T03:50:07.122165+00:00",
+    "createdTime": "2026-12-22T03:40:07.024640+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/microsoft.insights/actiongroups/Application Insights Smart Detection",
+    "identity": null,
+    "kind": null,
+    "location": "global",
+    "managedBy": null,
+    "name": "Application Insights Smart Detection",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": null,
+    "type": "microsoft.insights/actiongroups"
+  },
+  {
+    "changedTime": "2026-12-22T03:50:09.049266+00:00",
+    "createdTime": "2026-12-22T03:40:08.789561+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/microsoft.alertsmanagement/smartDetectorAlertRules/Failure Anomalies - minishop-ai",
+    "identity": null,
+    "kind": null,
+    "location": "global",
+    "managedBy": null,
+    "name": "Failure Anomalies - minishop-ai",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {},
+    "type": "microsoft.alertsmanagement/smartDetectorAlertRules"
+  },
+  {
+    "changedTime": "2026-12-22T03:56:19.725158+00:00",
+    "createdTime": "2026-12-22T03:44:54.944547+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.DocumentDb/databaseAccounts/minishop-cosmos",
+    "identity": {
+      "principalId": null,
+      "tenantId": null,
+      "type": "None",
+      "userAssignedIdentities": null
+    },
+    "kind": "GlobalDocumentDB",
+    "location": "canadaeast",
+    "managedBy": null,
+    "name": "minishop-cosmos",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "systemData": {
+      "createdAt": "2026-12-22T03:45:59.1572621Z"
+    },
+    "tags": {
+      "Project": "minishop",
+      "defaultExperience": "Core (SQL)",
+      "env": "lab",
+      "hidden-cosmos-mmspecial": "",
+      "hidden-workload-type": "Learning"
+    },
+    "type": "Microsoft.DocumentDb/databaseAccounts"
+  },
+  {
+    "changedTime": "2026-12-22T05:06:52.741673+00:00",
+    "createdTime": "2026-12-22T04:21:18.483556+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.KeyVault/vaults/minishop-kv",
+    "identity": null,
+    "kind": null,
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishop-kv",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {
+      "Project": "minishop",
+      "env": "lab"
+    },
+    "type": "Microsoft.KeyVault/vaults"
+  },
+  {
+    "changedTime": "2026-12-22T04:42:54.028320+00:00",
+    "createdTime": "2026-12-22T04:32:52.640471+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.ContainerRegistry/registries/minishopacrtert",
+    "identity": null,
+    "kind": null,
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishopacrtert",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": {
+      "capacity": null,
+      "family": null,
+      "model": null,
+      "name": "Basic",
+      "size": null,
+      "tier": "Basic"
+    },
+    "systemData": {
+      "createdAt": "2026-12-22T04:32:52.6896838Z",
+      "createdBy": "ngouleutert@gmail.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-22T04:32:52.6896838Z",
+      "lastModifiedBy": "ngouleutert@gmail.com",
+      "lastModifiedByType": "User"
+    },
+    "tags": {
+      "Project": "minishop",
+      "env": "lab"
+    },
+    "type": "Microsoft.ContainerRegistry/registries"
+  },
+  {
+    "changedTime": "2026-12-22T04:54:23.404986+00:00",
+    "createdTime": "2026-12-22T04:44:22.872267+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.Web/serverFarms/ASP-minishoprg-a43e",
+    "identity": null,
+    "kind": "functionapp",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "ASP-minishoprg-a43e",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": {
+      "capacity": 0,
+      "family": "FC",
+      "model": null,
+      "name": "FC1",
+      "size": "FC1",
+      "tier": "FlexConsumption"
+    },
+    "tags": {
+      "Project": "minishop",
+      "env": "lab"
+    },
+    "type": "Microsoft.Web/serverFarms"
+  },
+  {
+    "changedTime": "2026-12-22T04:54:42.747568+00:00",
+    "createdTime": "2026-12-22T04:44:22.904187+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.Storage/storageAccounts/minishoporderstrg",
+    "identity": null,
+    "kind": "StorageV2",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishoporderstrg",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": {
+      "capacity": null,
+      "family": null,
+      "model": null,
+      "name": "Standard_LRS",
+      "size": null,
+      "tier": "Standard"
+    },
+    "tags": {
+      "Project": "minishop",
+      "env": "lab"
+    },
+    "type": "Microsoft.Storage/storageAccounts"
+  },
+  {
+    "changedTime": "2026-12-22T04:56:07.677079+00:00",
+    "createdTime": "2026-12-22T04:44:43.331750+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.Web/sites/minishop-order-service",
+    "identity": {
+      "principalId": "f52cdb0d-0a97-4b50-aed8-ef47bac82738",
+      "tenantId": "d77ee63b-1a2e-4862-ab58-6b7cb86fc803",
+      "type": "SystemAssigned",
+      "userAssignedIdentities": null
+    },
+    "kind": "functionapp,linux",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishop-order-service",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {
+      "Project": "minishop",
+      "env": "lab",
+      "hidden-link: /app-insights-resource-id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/microsoft.insights/components/minishop-ai"
+    },
+    "type": "Microsoft.Web/sites"
+  },
+  {
+    "changedTime": "2026-12-22T05:47:28.895125+00:00",
+    "createdTime": "2026-12-22T05:15:31.344488+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.Web/serverFarms/minishop-plan",
+    "identity": null,
+    "kind": "linux",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishop-plan",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": {
+      "capacity": 1,
+      "family": "B",
+      "model": null,
+      "name": "B1",
+      "size": "B1",
+      "tier": "Basic"
+    },
+    "tags": {
+      "Project": "minishop",
+      "env": "lab",
+      "resource": "web app service"
+    },
+    "type": "Microsoft.Web/serverFarms"
+  },
+  {
+    "changedTime": "2026-12-22T05:25:31.731722+00:00",
+    "createdTime": "2026-12-22T05:15:31.385089+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ua-id-a13d",
+    "identity": null,
+    "kind": null,
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "ua-id-a13d",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {},
+    "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  },
+  {
+    "changedTime": "2026-12-22T06:34:00.233404+00:00",
+    "createdTime": "2026-12-22T06:24:00.040383+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ua-id-b52d",
+    "identity": null,
+    "kind": null,
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "ua-id-b52d",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {},
+    "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  },
+  {
+    "changedTime": "2026-12-22T06:41:37.608193+00:00",
+    "createdTime": "2026-12-22T06:24:02.741409+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.Web/sites/minishop-frontend",
+    "identity": {
+      "principalId": "c2189bcf-a80a-4264-9c48-907c70ab68c6",
+      "tenantId": "d77ee63b-1a2e-4862-ab58-6b7cb86fc803",
+      "type": "SystemAssigned, UserAssigned",
+      "userAssignedIdentities": {
+        "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourcegroups/minishop-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ua-id-b52d": {
+          "clientId": "db886c99-bc41-4d73-b8b3-0db649f33210",
+          "principalId": "2767d351-234e-4962-8d9f-2a8e92b447ac"
+        }
+      }
+    },
+    "kind": "app,linux",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "minishop-frontend",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {
+      "Project": "minishop",
+      "env": "lab",
+      "hidden-link: /app-insights-resource-id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/microsoft.insights/components/minishop-ai"
+    },
+    "type": "Microsoft.Web/sites"
+  },
+  {
+    "changedTime": "2026-12-22T06:45:29.712668+00:00",
+    "createdTime": "2026-12-22T06:35:29.584335+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ua-id-85b3",
+    "identity": null,
+    "kind": null,
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "ua-id-85b3",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {},
+    "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  },
+  {
+    "changedTime": "2026-12-22T06:46:07.367158+00:00",
+    "createdTime": "2026-12-22T06:35:32.079425+00:00",
+    "extendedLocation": null,
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.Web/sites/catalog2",
+    "identity": {
+      "principalId": "3d1111bf-1739-49fc-ae45-9d2bbc056a51",
+      "tenantId": "d77ee63b-1a2e-4862-ab58-6b7cb86fc803",
+      "type": "SystemAssigned, UserAssigned",
+      "userAssignedIdentities": {
+        "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourcegroups/minishop-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ua-id-85b3": {
+          "clientId": "9ca4cec1-3082-47b8-981e-3830fb41ca46",
+          "principalId": "26c3cb90-4019-4b01-8382-1122396b07a3"
+        }
+      }
+    },
+    "kind": "app,linux",
+    "location": "canadacentral",
+    "managedBy": null,
+    "name": "catalog2",
+    "plan": null,
+    "properties": null,
+    "provisioningState": "Succeeded",
+    "resourceGroup": "minishop-rg",
+    "sku": null,
+    "tags": {
+      "Project": "minishop",
+      "env": "lab",
+      "hidden-link: /app-insights-resource-id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/microsoft.insights/components/minishop-ai"
+    },
+    "type": "Microsoft.Web/sites"
+  }
+]

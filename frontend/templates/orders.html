@@ -11,5 +11,7 @@
     format(o.total) }}
     <ul>{% for i in o['items'] %}<li>{{ i.qty }} × {{ i.name }}</li>{% endfor %}</ul>
 </div>
+{% else %}
+{% if customer %}<p>No orders found for {{ customer }}.</p>{% endif %}
 {% endfor %}
 {% endblock %}

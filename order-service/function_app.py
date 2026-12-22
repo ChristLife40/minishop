@@ -48,7 +48,7 @@ def orders(req: func.HttpRequest) -> func.HttpResponse:
             return reply({"error": "customerId and items are required"}, 400)
         order = {
             "id": str(uuid.uuid4()),
-            "customerId": body["customerId"],
+            "customerId": body["customerId"].strip().lower(),
             "items": body["items"],
             "total": round(sum(i["price"] * i["qty"] for i in body["items"]), 2),
             "status": "PENDING",
@@ -61,7 +61,7 @@ def orders(req: func.HttpRequest) -> func.HttpResponse:
         logging.info("Order %s created for %s", order["id"], order["customerId"])
         return reply(order, 201)
 
-    customer = req.params.get("customerId")
+    customer = (req.params.get("customerId") or "").strip().lower()
     if not customer:
         return reply({"error": "customerId query parameter required"}, 400)
     if c:

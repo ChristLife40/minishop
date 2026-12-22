@@ -30,6 +30,9 @@ def load_products():
     query = "SELECT c.id, c.category, c.name, c.price, c.stock, c.icon, c.description FROM c"
     return list(c.query_items(query, enable_cross_partition_query=True))
 
+@app.route("/")
+def index():
+    return jsonify(status="ok", service="catalog")
 
 @app.get("/api/health")
 def health():

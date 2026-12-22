@@ -1,0 +1,128 @@
+[
+  {
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.DocumentDB/databaseAccounts/minishop-cosmos/sqlDatabases/minishop/containers/orders",
+    "identity": null,
+    "location": null,
+    "name": "orders",
+    "options": null,
+    "resource": {
+      "analyticalStorageTtl": null,
+      "clientEncryptionPolicy": null,
+      "computedProperties": [],
+      "conflictResolutionPolicy": {
+        "conflictResolutionPath": "/_ts",
+        "conflictResolutionProcedure": "",
+        "mode": "LastWriterWins"
+      },
+      "createMode": null,
+      "defaultTtl": null,
+      "etag": "\"00002e01-0000-0900-0000-6b2ab4ea0000\"",
+      "fullTextPolicy": {
+        "defaultLanguage": "en-US",
+        "fullTextPaths": []
+      },
+      "id": "orders",
+      "indexingPolicy": {
+        "automatic": true,
+        "compositeIndexes": null,
+        "excludedPaths": [
+          {
+            "path": "/\"_etag\"/?"
+          }
+        ],
+        "fullTextIndexes": [],
+        "includedPaths": [
+          {
+            "indexes": null,
+            "path": "/*"
+          }
+        ],
+        "indexingMode": "consistent",
+        "spatialIndexes": null,
+        "vectorIndexes": null
+      },
+      "partitionKey": {
+        "kind": "Hash",
+        "paths": [
+          "/customerId"
+        ],
+        "systemKey": null,
+        "version": 2
+      },
+      "restoreParameters": null,
+      "rid": "2oIRAOCV8Xg=",
+      "ts": 1797960938.0,
+      "uniqueKeyPolicy": {
+        "uniqueKeys": []
+      },
+      "vectorEmbeddingPolicy": null
+    },
+    "resourceGroup": "minishop-rg",
+    "systemData": null,
+    "tags": null,
+    "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers"
+  },
+  {
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.DocumentDB/databaseAccounts/minishop-cosmos/sqlDatabases/minishop/containers/products",
+    "identity": null,
+    "location": null,
+    "name": "products",
+    "options": null,
+    "resource": {
+      "analyticalStorageTtl": null,
+      "clientEncryptionPolicy": null,
+      "computedProperties": [],
+      "conflictResolutionPolicy": {
+        "conflictResolutionPath": "/_ts",
+        "conflictResolutionProcedure": "",
+        "mode": "LastWriterWins"
+      },
+      "createMode": null,
+      "defaultTtl": null,
+      "etag": "\"00000401-0000-0900-0000-6b29f7f40000\"",
+      "fullTextPolicy": {
+        "defaultLanguage": "en-US",
+        "fullTextPaths": []
+      },
+      "id": "products",
+      "indexingPolicy": {
+        "automatic": true,
+        "compositeIndexes": null,
+        "excludedPaths": [
+          {
+            "path": "/\"_etag\"/?"
+          }
+        ],
+        "fullTextIndexes": [],
+        "includedPaths": [
+          {
+            "indexes": null,
+            "path": "/*"
+          }
+        ],
+        "indexingMode": "consistent",
+        "spatialIndexes": null,
+        "vectorIndexes": null
+      },
+      "partitionKey": {
+        "kind": "Hash",
+        "paths": [
+          "/category"
+        ],
+        "systemKey": null,
+        "version": 2
+      },
+      "restoreParameters": null,
+      "rid": "2oIRAOuweO8=",
+      "ts": 1797912565.0,
+      "uniqueKeyPolicy": {
+        "uniqueKeys": []
+      },
+      "vectorEmbeddingPolicy": null
+    },
+    "resourceGroup": "minishop-rg",
+    "systemData": null,
+    "tags": null,
+    "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers"
+  }
+]

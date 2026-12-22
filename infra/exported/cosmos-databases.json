@@ -1,0 +1,23 @@
+[
+  {
+    "id": "/subscriptions/09c2707f-3793-42a1-b114-81e317caa781/resourceGroups/minishop-rg/providers/Microsoft.DocumentDB/databaseAccounts/minishop-cosmos/sqlDatabases/minishop",
+    "identity": null,
+    "location": null,
+    "name": "minishop",
+    "options": null,
+    "resource": {
+      "colls": "colls/",
+      "createMode": null,
+      "etag": "\"00000201-0000-0900-0000-6b29f7e30000\"",
+      "id": "minishop",
+      "restoreParameters": null,
+      "rid": "2oIRAA==",
+      "ts": 1797912547.0,
+      "users": "users/"
+    },
+    "resourceGroup": "minishop-rg",
+    "systemData": null,
+    "tags": null,
+    "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases"
+  }
+]

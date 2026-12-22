@@ -1,4 +1,5 @@
 import os
+import traceback
 
 if os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING"):
     from azure.monitor.opentelemetry import configure_azure_monitor
@@ -14,6 +15,7 @@ CATALOG_URL = os.getenv("CATALOG_URL", "http://localhost:5001").rstrip("/")
 ORDER_URL = os.getenv("ORDER_URL", "http://localhost:7071/api").rstrip("/")
 ORDER_KEY = os.getenv("ORDER_FUNCTION_KEY", "")
 HEADERS = {"x-functions-key": ORDER_KEY} if ORDER_KEY else {}
+VERSION = "v5"
 
 
 def fetch_products():
@@ -24,7 +26,7 @@ def fetch_products():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "version": VERSION}
 
 
 @app.get("/")
@@ -47,7 +49,11 @@ def add_to_cart(pid):
 
 @app.get("/cart")
 def cart():
-    catalog = {p["id"]: p for p in fetch_products()}
+    try:
+        catalog = {p["id"]: p for p in fetch_products()}
+    except requests.RequestException:
+        flash("Catalog service unavailable. Try again shortly.")
+        return redirect(url_for("index"))
     lines = [{"product": catalog[pid], "qty": q, "subtotal": round(catalog[pid]["price"] * q, 2)}
              for pid, q in session.get("cart", {}).items() if pid in catalog]
     total = round(sum(l["subtotal"] for l in lines), 2)
@@ -57,7 +63,11 @@ def cart():
 @app.post("/checkout")
 def checkout():
     email = request.form["email"].strip().lower()
-    catalog = {p["id"]: p for p in fetch_products()}
+    try:
+        catalog = {p["id"]: p for p in fetch_products()}
+    except requests.RequestException:
+        flash("Catalog service unavailable. Try again shortly.")
+        return redirect(url_for("cart"))
     items = [{"productId": pid, "name": catalog[pid]["name"], "qty": q, "price": catalog[pid]["price"]}
              for pid, q in session.get("cart", {}).items() if pid in catalog]
     if not items:
@@ -67,8 +77,9 @@ def checkout():
         r = requests.post(f"{ORDER_URL}/orders", json={"customerId": email, "items": items},
                           headers=HEADERS, timeout=10)
         r.raise_for_status()
-    except requests.RequestException:
-        flash("Order service unavailable. Your cart is kept; try again.")
+    except requests.RequestException as e:
+        app.logger.exception("Order creation failed: %s", e)
+        flash("Order service error. Your cart is kept; try again.")
         return redirect(url_for("cart"))
     session["cart"] = {}
     flash("Order placed! It is processed asynchronously.")
@@ -77,7 +88,7 @@ def checkout():
 
 @app.get("/orders")
 def orders():
-    customer = request.args.get("customer", "")
+    customer = request.args.get("customer", "").strip().lower()
     data = []
     if customer:
         try:
@@ -85,9 +96,18 @@ def orders():
                              headers=HEADERS, timeout=10)
             r.raise_for_status()
             data = r.json()
-        except requests.RequestException:
-            flash("Order service unavailable.")
+        except requests.RequestException as e:
+            app.logger.exception("Order lookup failed: %s", e)
+            flash("Order service error. Check the logs.")
     return render_template("orders.html", orders=data, customer=customer)
+
+
+# DEBUG ONLY: shows the real traceback in the browser. Remove after the lab works.
+@app.errorhandler(Exception)
+def handle_error(e):
+    tb = traceback.format_exc()
+    app.logger.error("Unhandled: %s", tb)
+    return f"<pre>{tb}</pre>", 500
 
 
 if __name__ == "__main__":
